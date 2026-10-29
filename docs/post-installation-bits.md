@@ -47,7 +47,7 @@
 
 * Enable nftables (installation via `/etc/apk/world` above)
 
-  * `doas rc-service start`
+  * `doas rc-service nftables start`
   * `doas rc-update add nftables boot`
 
 * Log out once to get things like sound working
