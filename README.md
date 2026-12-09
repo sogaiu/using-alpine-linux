@@ -84,7 +84,30 @@ Linux Mint was mostly good (and still may be), but:
 This lives on the top page to increase the chances things get attended
 to :)
 
-
+* Record recommendations for what docs to read and possibly some order
+  of reading info.
+  * Alpine Linux:FAQ
+  * Daily driver guide
+  * Tutorials and Howtos
+* Recommend reading the source for some of the `setup-*` scripts.
+* Mention CPU microcode packages
+* Custom kernel for LG 15UD50T-*
+  * Mention relevant Wiki pages
+    * Custom Kernel
+    * Creating an Alpine package - Setup your system and account for
+      building packages
+    * Setting up the build environment on a storage drive
+  * Mention `--allow-untrusted` work-around
+  * Mention work-around for reducing dmesg spam
+* Document setup of convenient removable media use via desktop
+  (i.e. udisks2)
+  * Document desktop setup
+    * Mention relevant Wiki pages
+      * D-Bus
+* Update for Alpine 3.25
+  * polkit shows up as "failed" in user desktop seession via
+    `rc-status`
+  * `/etc/apk/world` updates
 
 ## Some Details
 

@@ -1,0 +1,48 @@
+diff -ur a/drivers/platform/x86/lg-laptop.c b/drivers/platform/x86/lg-laptop.c
+--- a/drivers/platform/x86/lg-laptop.c
++++ b/drivers/platform/x86/lg-laptop.c
+@@ -24,6 +24,7 @@
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include <linux/string_choices.h>
++#include <linux/string.h>
+ #include <linux/types.h>
+ #include <linux/unaligned.h>
+ 
+@@ -67,6 +68,7 @@
+ #define LG_NOTIFY_HOTKEY		0x80
+ #define LG_NOTIFY_THERMAL		0x81
+ #define LG_NOTIFY_MISC			0x82
++#define LG_NOTIFY_IGNORE		0xC0
+ 
+ #define LG_OREP_READ_EC			0
+ #define LG_OREP_WRITE_EC		1
+@@ -756,6 +758,9 @@
+ 
+ 		lg_laptop_handle_input_event(input_dev, value, data);
+ 		return;
++	case LG_NOTIFY_IGNORE:
++		/* stop spamming dmesg */
++		return;
+ 	default:
+ 		dev_notice(input_dev->dev.parent, "Received unknown event %u\n", value);
+ 	}
+@@ -979,7 +984,7 @@
+ 		goto out_platform_registered;
+ 	}
+ 	product = dmi_get_system_info(DMI_PRODUCT_NAME);
+-	if (product && strlen(product) > 4)
++	if (product && strlen(product) > 4) {
+ 		switch (product[4]) {
+ 		case '5':
+ 			if (strlen(product) > 5)
+@@ -1031,6 +1036,9 @@
+ 		default:
+ 			year = 2019;
+ 		}
++		if (strstarts(product, "15UD50T"))
++			year = 2024;
++	}
+ 	pr_info("product: %s  year: %d\n", product ?: "unknown", year);
+ 
+ 	if (year >= 2019)
