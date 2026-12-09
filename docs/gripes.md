@@ -3,7 +3,24 @@
 A collection of gripes that came up while going through and
 interacting with Alpine Linux materials and system.
 
-Relatively minor things perhaps :)
+* Use of Alpine for desktop / notebook "client" use (sys mode with a
+  "typical" desktop environemnt) is not as "officialy" documented.  A
+  fair bit of investigation on the Wiki (and elsewhere) appears
+  essential.  There are useful bits and pieces at pages like:
+
+  * Daily driver guide
+  * How to get regular stuff working
+  * Desktop environments and Window managers
+
+  However, authorship seems varied and it's not obvious initially what
+  documents should be attended to.
+
+  Also, one may find that a fair bit more reading and digestion is
+  required to accomplish various tasks.  More understandable than
+  typical BSD stuff though :P
+
+  Probably it makes the most sense to create one's own documentation
+  for various bits...like this documentation :)
 
 * The wiki was unavailable at one point while working on these pages.
   Some of the pages were available via archive.org though.
