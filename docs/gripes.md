@@ -3,8 +3,8 @@
 A collection of gripes that came up while going through and
 interacting with Alpine Linux materials and system.
 
-* Use of Alpine for desktop / notebook "client" use (sys mode with a
-  "typical" desktop environemnt) is not as "officialy" documented.  A
+* Alpine for desktop / notebook "client" use (sys mode with a
+  "typical" desktop environemnt) is not as "officially" documented.  A
   fair bit of investigation on the Wiki (and elsewhere) appears
   essential.  There are useful bits and pieces at pages like:
 
@@ -21,6 +21,33 @@ interacting with Alpine Linux materials and system.
 
   Probably it makes the most sense to create one's own documentation
   for various bits...like this documentation :)
+
+  There were multiple factors that resulted in difficulties arriving
+  at a desired system:
+
+  * The notebook initially chosen had some quirks which could be coped
+    with but apparently only with a patch to the linux kernel
+    (`lg-laptop.c`).  A separate notebook had fewer issues, so this
+    was just bad luck, partly resulting from extreme RAM prices
+    leading to the choice of a notebook which might not have been
+    purchased under other circumstances.
+
+  * Alpine's primary use cases do not appear to include desktop /
+    notebook client use, so it's not tested as much for such use.
+    Probably, this meant there were more issues to cope with than
+    otherwise (compare with a distribution like Linux Mint, for
+    example).
+
+  * Linux's desktop story has grown complicated over the years, e.g.
+    there is both Xorg and Wayland, audio has been a mess for quite
+    some time, D-Bus is on the complex side, the spreading of systemd
+    has made certain things more bothersome if one does not want to
+    use it, etc.  One consequence of this is that it's not always
+    obvious how to cope when issues arise.  Investigating issues can
+    involve learning about things that perhaps one would rather not
+    have to know so much about, but it can also happen that it's
+    unclear what relevant systems might be for the encountered
+    situation.
 
 * The wiki was unavailable at one point while working on these pages.
   Some of the pages were available via archive.org though.
