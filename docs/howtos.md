@@ -68,3 +68,31 @@
 
     * `doas update-grub`
 
+* Automounting removable USB storage (if using `i3wm` via `startx` for
+  example):
+
+  * Add user to `disk` group.
+
+  * Create `/etc/polkit-1/rules.d/50-udisks.rules` (`644` `root:root`)
+    with content:
+
+    ```
+    polkit.addRule(function(action, subject) {
+      if ((subject.isInGroup("disk") || subject.isInGroup("storage")) &&
+          (action.id == "org.freedesktop.udisks2.filesystem-mount" ||
+           action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+           action.id == "org.freedesktop.udisks2.filesystem-unmount-others" ||
+           action.id == "org.freedesktop.udisks2.eject-media" ||
+           action.id == "org.freedesktop.udisks2.encrypted-unlock" ||
+           action.id == "org.freedesktop.udisks2.power-off-drive")) {
+          return polkit.Result.YES;
+      }
+    });
+    ```
+
+  * Install and use `udiskie` package.
+
+  * For reference, see:
+
+    https://wiki.alpinelinux.org/wiki/Polkit#Polkit_rule_files
+
